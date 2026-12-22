@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[하나 주식뉴스] 매매일지 — 셀트리온 분할매도</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #eef0f4; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; color: #1a1a1a; }
+
+  .wrapper { max-width: 640px; margin: 36px auto; }
+
+  /* ── 헤더 ── */
+  .header { background: #0b1120; padding: 40px 44px 36px; border-radius: 14px 14px 0 0; text-align: center; }
+  .header-eyebrow { font-size: 11px; font-weight: 700; color: #f59e0b; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 14px; }
+  .header-title {
+    font-size: 36px; font-weight: 900; color: #ffffff;
+    letter-spacing: -1.5px; line-height: 1.15;
+  }
+  .header-title .accent { color: #f59e0b; }
+  .header-divider { width: 40px; height: 3px; background: #f59e0b; margin: 18px auto; border-radius: 2px; }
+  .header-desc { font-size: 14px; color: #94a3b8; line-height: 1.7; font-weight: 400; }
+  .issue-badge {
+    display: inline-block; margin-top: 20px;
+    background: transparent; border: 1px solid #f59e0b;
+    color: #f59e0b; font-size: 12px; font-weight: 700;
+    padding: 5px 16px; border-radius: 20px; letter-spacing: 0.5px;
+  }
+  .test-banner {
+    background: #fffbeb; border-bottom: 1px solid #fde68a; color: #92400e;
+    font-size: 12px; font-weight: 700; text-align: center; padding: 10px 20px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── 본문 ── */
+  .body { background: #ffffff; padding: 0 44px; }
+
+  /* ── 섹션 공통 ── */
+  .section { padding: 36px 0; border-bottom: 1px solid #f1f5f9; }
+  .section:last-child { border-bottom: none; }
+  .section-tag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; color: #f59e0b; background: #fffbeb;
+    border: 1px solid #fde68a; padding: 3px 9px; border-radius: 4px;
+    margin-bottom: 10px; text-transform: uppercase;
+  }
+  .section-title { font-size: 20px; font-weight: 900; color: #0b1120; margin-bottom: 16px; letter-spacing: -0.5px; text-wrap: balance; }
+  p { font-size: 14px; line-height: 1.9; color: #374151; margin-bottom: 10px; }
+
+  .hl { background: #fffbeb; color: #92400e; font-weight: 900; padding: 1px 5px; border-radius: 3px; }
+  .hl-blue { background: #eff6ff; color: #1d4ed8; font-weight: 900; padding: 1px 5px; border-radius: 3px; }
+  .hl-red { background: #fff1f2; color: #be123c; font-weight: 900; padding: 1px 5px; border-radius: 3px; }
+  .hl-green { background: #f0fdf4; color: #15803d; font-weight: 900; padding: 1px 5px; border-radius: 3px; }
+  strong { font-weight: 900; color: #0b1120; }
+
+  /* ── 인사 ── */
+  .greeting-box {
+    background: #f8fafc; border-left: 4px solid #f59e0b;
+    padding: 20px 22px; border-radius: 0 10px 10px 0;
+    font-size: 14px; line-height: 2; color: #374151;
+  }
+  .greeting-box .big { font-size: 16px; font-weight: 900; color: #0b1120; display: block; margin-bottom: 12px; }
+
+  /* ── 시장 ── */
+  .explain-box { background: #f8fafc; border-radius: 10px; padding: 14px 18px; font-size: 13px; color: #475569; line-height: 1.8; margin-bottom: 18px; }
+  .index-row { display: flex; gap: 12px; margin-bottom: 16px; }
+  .index-card { flex: 1; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; text-align: center; }
+  .index-card .iname { font-size: 11px; font-weight: 700; color: #64748b; letter-spacing: 1.5px; margin-bottom: 8px; }
+  .index-card .ival { font-size: 26px; font-weight: 900; color: #0b1120; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .index-card .ichg { font-size: 13px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .up { color: #dc2626; } .dn { color: #2563eb; }
+  .market-comment { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 18px; font-size: 13px; color: #78350f; line-height: 1.8; }
+
+  /* ── 매매일지 ── */
+  .diary-lede { font-size: 13px; color: #475569; line-height: 1.85; margin-bottom: 20px; }
+
+  .criteria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+  .criteria-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
+  .criteria-card .clabel { display: inline-block; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
+  .criteria-card .clabel.buy { background: #eff6ff; color: #1d4ed8; }
+  .criteria-card .clabel.sell { background: #fef2f2; color: #dc2626; }
+  .criteria-card .clabel.stop { background: #f1f5f9; color: #334155; }
+  .criteria-card .clabel.dca { background: #fffbeb; color: #92400e; }
+  .criteria-card p { font-size: 12.5px; line-height: 1.7; color: #475569; margin-bottom: 0; }
+  .criteria-note { background: #f8fafc; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #64748b; line-height: 1.7; margin-bottom: 24px; }
+
+  .diary-card { border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+  .diary-head { background: #0b1120; padding: 18px 22px; display: flex; justify-content: space-between; align-items: baseline; }
+  .diary-head .dname { font-size: 18px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+  .diary-head .dcode { font-size: 12px; color: #64748b; margin-left: 6px; }
+  .diary-head .ddate { font-size: 12px; color: #94a3b8; }
+  .diary-body { padding: 22px; }
+  .diary-block { margin-bottom: 20px; }
+  .diary-block:last-child { margin-bottom: 0; }
+  .diary-q { font-size: 12px; font-weight: 900; color: #f59e0b; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .diary-block p { font-size: 13.5px; line-height: 1.9; color: #374151; margin-bottom: 8px; }
+  .diary-block p:last-child { margin-bottom: 0; }
+
+  .timeline { border-left: 2px solid #e2e8f0; margin: 14px 0 14px 6px; padding-left: 18px; }
+  .tl-item { position: relative; padding-bottom: 16px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ''; position: absolute; left: -23px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; }
+  .tl-date { font-size: 11px; font-weight: 900; color: #94a3b8; letter-spacing: 0.3px; margin-bottom: 3px; }
+  .tl-text { font-size: 13.5px; color: #374151; line-height: 1.7; }
+  .tl-text .amt { font-weight: 900; color: #15803d; }
+
+  .stat-row { display: flex; gap: 10px; margin: 14px 0; }
+  .stat-chip { flex: 1; text-align: center; padding: 12px 8px; border-radius: 10px; background: #f8fafc; }
+  .stat-chip .slabel { font-size: 10px; color: #94a3b8; display: block; margin-bottom: 6px; letter-spacing: 0.3px; }
+  .stat-chip .sarrow { font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .stat-chip .sarrow .before { color: #94a3b8; font-weight: 700; }
+  .stat-chip .sarrow .after.worse { color: #dc2626; }
+  .stat-chip .sarrow .after.better { color: #2563eb; }
+
+  /* ── 숫자 위주 요약 (신규) ── */
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 22px; }
+  .kpi-box { background: #f8fafc; border-radius: 10px; padding: 14px 8px; text-align: center; }
+  .kpi-box .klabel { font-size: 10px; color: #94a3b8; letter-spacing: 0.3px; display: block; margin-bottom: 6px; }
+  .kpi-box .kval { font-size: 18px; font-weight: 900; color: #0b1120; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+  .kpi-box .kval.pos { color: #15803d; }
+  .kpi-box .kunit { font-size: 10px; font-weight: 700; color: #94a3b8; margin-left: 1px; }
+
+  .chart-wrap { background: #f8fafc; border-radius: 12px; padding: 20px 16px 14px; margin: 18px 0; }
+  .chart-title { font-size: 11px; font-weight: 900; color: #64748b; letter-spacing: 0.5px; margin-bottom: 4px; padding: 0 4px; }
+  .chart-wrap svg { display: block; width: 100%; height: auto; }
+
+  .stock-bar-wrap { margin: 18px 0; }
+  .stock-bar-label { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; font-weight: 700; margin-bottom: 6px; letter-spacing: 0.2px; }
+  .stock-bar { display: flex; height: 34px; border-radius: 8px; overflow: hidden; }
+  .stock-bar .seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+  .stock-bar .seg.s1 { background: #fde68a; color: #78350f; }
+  .stock-bar .seg.s2 { background: #fbbf24; }
+  .stock-bar .seg.s3 { background: #f59e0b; }
+  .stock-bar .seg.remain { background: #0b1120; }
+  .stock-bar-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .stock-bar-legend .litem { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #64748b; }
+  .stock-bar-legend .lswatch { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+  .diary-takeaway { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 18px 20px; margin-top: 20px; }
+  .diary-takeaway .ttag { font-size: 11px; font-weight: 900; color: #92400e; letter-spacing: 1px; margin-bottom: 10px; display: block; }
+  .diary-takeaway p { font-size: 13px; color: #78350f; line-height: 1.85; margin-bottom: 8px; }
+  .diary-takeaway p:last-child { margin-bottom: 0; }
+
+  .diary-disclaimer { font-size: 11px; color: #94a3b8; line-height: 1.7; margin-top: 16px; padding-top: 16px; border-top: 1px dashed #e2e8f0; }
+
+  /* ── 예고 ── */
+  .preview-item { display: flex; gap: 12px; font-size: 14px; color: #374151; line-height: 1.75; margin-bottom: 12px; }
+  .preview-icon { flex-shrink: 0; }
+
+  /* ── 푸터 ── */
+  .footer { background: #0b1120; padding: 32px 44px; border-radius: 0 0 14px 14px; text-align: center; }
+  .footer-msg { font-size: 14px; color: #94a3b8; margin-bottom: 20px; line-height: 1.7; }
+  .footer-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .footer-links a { background: #1e293b; color: #cbd5e1; font-size: 12px; padding: 7px 16px; border-radius: 20px; text-decoration: none; font-weight: 500; }
+  .footer-disc { font-size: 11px; color: #475569; line-height: 1.8; }
+
+  @media (max-width: 480px) {
+    .wrapper { margin: 0; }
+    .header, .body, .footer { padding-left: 22px; padding-right: 22px; }
+    .criteria-grid { grid-template-columns: 1fr; }
+    .stat-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div style="max-width:640px;margin:16px auto 0;padding:0 4px"><a href="newsletter.html" style="font-size:13px;color:#64748b;text-decoration:none">← 뉴스레터 목록으로</a></div>
+<div class="wrapper">
+
+  <div class="test-banner">🧪 내부 검토용 미리보기 — 실제 발행 아님 (매매일지 두 번째 — 이번엔 성공 사례)</div>
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-eyebrow">Weekly Newsletter</div>
+    <div class="header-title">하나 <span class="accent">주식뉴스</span></div>
+    <div class="header-divider"></div>
+    <div class="header-desc">주식이 처음인 분들을 위한<br>1부터 10까지 투자 가이드</div>
+    <div class="issue-badge">매매일지 · 2026년 8월 16일</div>
+  </div>
+
+  <div class="body">
+
+    <!-- 인사 -->
+    <div class="section">
+      <div class="section-tag">Editor's Note</div>
+      <div class="section-title">지난 호는 실패담, 이번엔 잘 풀린 이야기입니다</div>
+      <div class="greeting-box">
+        <span class="big">지난 호에서는 물타기가 뜻대로 안 됐던 기아 이야기를 전해드렸죠.</span>
+        이번엔 반대로, <span class="hl">저희가 세워둔 원칙대로 움직여서 잘 풀린 사례</span>를 가져왔습니다.<br><br>
+        매번 잘될 순 없지만, <span class="hl">원칙을 지켰을 때와 안 지켰을 때가 어떻게 다른지</span> 비교해보시라고
+        일부러 대비되는 사례를 골랐어요.
+      </div>
+    </div>
+
+    <!-- 시장 흐름 -->
+    <div class="section">
+      <div class="section-tag">Market</div>
+      <div class="section-title">이번 주 시장 흐름</div>
+      <div class="explain-box">
+        <strong>KOSPI</strong>는 국내 대형 기업 약 900개의 주가를 하나의 숫자로 합친 것,
+        <strong>KOSDAQ</strong>은 중소·벤처·바이오 기업 위주의 시장입니다.
+      </div>
+
+      <div class="index-row">
+        <div class="index-card">
+          <div class="iname">KOSPI</div>
+          <div class="ival">6,977<span style="font-size:16px;font-weight:700">.94</span></div>
+          <div class="ichg up">▲ 주간 +10.77%</div>
+        </div>
+        <div class="index-card">
+          <div class="iname">KOSDAQ</div>
+          <div class="ival">864<span style="font-size:16px;font-weight:700">.65</span></div>
+          <div class="ichg up">▲ 주간 +1.19%</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box">
+          <span class="klabel">주간 상승일</span>
+          <span class="kval">4<span class="kunit">/4일</span></span>
+        </div>
+        <div class="kpi-box">
+          <span class="klabel">최대 일일 상승</span>
+          <span class="kval pos">+3.68<span class="kunit">%</span></span>
+        </div>
+        <div class="kpi-box">
+          <span class="klabel">주간 거래대금</span>
+          <span class="kval">↑<span class="kunit">증가세</span></span>
+        </div>
+        <div class="kpi-box">
+          <span class="klabel">추세 판정</span>
+          <span class="kval pos">상승</span>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-title">KOSPI 5거래일 흐름 (8/8 ~ 8/14)</div>
+        <svg viewBox="0 0 580 175" role="img" aria-label="KOSPI 지수가 8월 10일 6,299.66에서 8월 14일 6,977.94까지 4거래일 연속 상승한 추이 차트">
+          <defs>
+            <linearGradient id="kospiFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#dc2626" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M50,140 L170,132 L290,91 L410,49 L530,20 L530,155 L50,155 Z" fill="url(#kospiFill)"/>
+          <path d="M50,140 L170,132 L290,91 L410,49 L530,20" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+          <circle cx="50" cy="140" r="4.5" fill="#0b1120"/>
+          <text x="50" y="160" text-anchor="middle" font-size="10" fill="#64748b">8/10</text>
+          <text x="50" y="128" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0b1120">6,299.66</text>
+
+          <circle cx="170" cy="132" r="4.5" fill="#dc2626"/>
+          <text x="170" y="160" text-anchor="middle" font-size="10" fill="#64748b">8/11</text>
+          <text x="170" y="122" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0b1120">6,345.53</text>
+
+          <circle cx="290" cy="91" r="4.5" fill="#dc2626"/>
+          <text x="290" y="160" text-anchor="middle" font-size="10" fill="#64748b">8/12</text>
+          <text x="290" y="81" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0b1120">6,579.04</text>
+
+          <circle cx="410" cy="49" r="4.5" fill="#dc2626"/>
+          <text x="410" y="160" text-anchor="middle" font-size="10" fill="#64748b">8/13</text>
+          <text x="410" y="39" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0b1120">6,813.34</text>
+
+          <circle cx="530" cy="20" r="5" fill="#dc2626"/>
+          <text x="530" y="160" text-anchor="middle" font-size="10" fill="#64748b">8/14</text>
+          <text x="530" y="12" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">6,977.94</text>
+        </svg>
+      </div>
+
+      <div class="market-comment">
+        💬 이번 주 KOSPI는 4거래일 연속 상승하며 주간 <strong>+10.77%</strong>라는 큰 폭의 반등을 보였습니다(8/12, 8/13 이틀 연속 +3%대 상승이 주된 동력). 저희 이번 사이클(7/26~8/25) 실현손익도 이 흐름을 타고 <span class="hl">148,697원(목표 대비 3.7%), 승률 92.9%</span>까지 올라왔어요 — 오늘 매매일지의 셀트리온 분할매도도 이 상승 구간 안에서 나온 결과입니다.
+      </div>
+    </div>
+
+    <!-- 매매일지 -->
+    <div class="section">
+      <div class="section-tag">매매일지 · 매주 교체</div>
+      <div class="section-title">📓 하나의 매매일지 — 셀트리온, 한 번에 안 팔고 나눠 판 이야기</div>
+      <p class="diary-lede">이 코너는 저희가 실제로 보유 중인 종목을 대상으로, "왜 샀는지 / 왜 팔았는지(혹은 왜 못 팔았는지)"를 그대로 기록합니다.</p>
+
+      <div class="criteria-grid">
+        <div class="criteria-card">
+          <span class="clabel buy">매수 기준</span>
+          <p>가격이 과열·침체 아닌 중립 구간인지, 거래량 증가, 최근 뉴스·공시, 시가총액 상위 여부를 봅니다.</p>
+        </div>
+        <div class="criteria-card">
+          <span class="clabel sell">익절 기준</span>
+          <p>+3/5/7/10/20%처럼 구간을 나눠 그때그때 일부씩 정리합니다. 한 번에 다 팔지 않아요.</p>
+        </div>
+        <div class="criteria-card">
+          <span class="clabel stop">손절 기준</span>
+          <p>-10%, -20% 도달 시 정해둔 비율만큼 기계적으로 정리합니다. "더 기다리면"을 배제하려는 목적이에요.</p>
+        </div>
+        <div class="criteria-card">
+          <span class="clabel dca">물타기 기준</span>
+          <p>손실이 깊을수록 오히려 물타기 비중은 줄이고 익절 비중은 늘립니다. -50% 넘으면 물타기 중단.</p>
+        </div>
+      </div>
+      <div class="criteria-note">※ 이번 호는 이 중 <strong style="color:#0b1120">익절(분할매도)</strong> 원칙이 실제로 어떻게 작동했는지에 대한 이야기입니다.</div>
+
+      <div class="diary-card">
+        <div class="diary-head">
+          <div><span class="dname">셀트리온</span><span class="dcode">068270</span></div>
+          <div class="ddate">최초매수 2026.05.26</div>
+        </div>
+        <div class="diary-body">
+
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <span class="klabel">누적 실현손익</span>
+              <span class="kval pos">+48,443<span class="kunit">원</span></span>
+            </div>
+            <div class="kpi-box">
+              <span class="klabel">매도 횟수</span>
+              <span class="kval">3<span class="kunit">회</span></span>
+            </div>
+            <div class="kpi-box">
+              <span class="klabel">최고 매도 수익률</span>
+              <span class="kval pos">+5.16<span class="kunit">%</span></span>
+            </div>
+            <div class="kpi-box">
+              <span class="klabel">잔여 보유</span>
+              <span class="kval">1<span class="kunit">주</span></span>
+            </div>
+          </div>
+
+          <div class="diary-block">
+            <div class="diary-q">▶ 왜 샀나</div>
+            <p>5월 말 모멘텀 스코어 상위권 + 저희 추천 종목 리스트에도 올라있던 종목. 평균 <strong>195,499원</strong>에 <strong>13주</strong> 매수.</p>
+          </div>
+
+          <div class="diary-block">
+            <div class="diary-q">▶ 무슨 일이 있었나 — 가격이 오를 때마다 나눠서 매도</div>
+
+            <div class="chart-wrap">
+              <div class="chart-title">매도 단가 흐름 (매수가 195,499원 대비)</div>
+              <svg viewBox="0 0 580 210" role="img" aria-label="셀트리온 매도 단가가 195,499원에서 206,000원까지 3단계로 오른 추이 차트">
+                <defs>
+                  <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="30" y1="153" x2="555" y2="153" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,4"/>
+                <text x="555" y="149" text-anchor="end" font-size="10" fill="#94a3b8" font-weight="700">매수가 195,499</text>
+
+                <path d="M50,153 L210,121 L370,95 L530,32 L530,188 L50,188 Z" fill="url(#areaFill)"/>
+                <path d="M50,153 L210,121 L370,95 L530,32" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+                <circle cx="50" cy="153" r="5" fill="#0b1120"/>
+                <text x="50" y="176" text-anchor="middle" font-size="10" font-weight="900" fill="#64748b">매수</text>
+
+                <circle cx="210" cy="121" r="5" fill="#f59e0b"/>
+                <text x="210" y="108" text-anchor="middle" font-size="11" font-weight="900" fill="#0b1120">198,288원</text>
+                <text x="210" y="176" text-anchor="middle" font-size="10" fill="#64748b">8/7 · 8주</text>
+                <text x="210" y="192" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">+19,089원</text>
+
+                <circle cx="370" cy="95" r="5" fill="#f59e0b"/>
+                <text x="370" y="82" text-anchor="middle" font-size="11" font-weight="900" fill="#0b1120">200,500원</text>
+                <text x="370" y="176" text-anchor="middle" font-size="10" fill="#64748b">8/10 · 2주</text>
+                <text x="370" y="192" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">+9,187원</text>
+
+                <circle cx="530" cy="32" r="5" fill="#f59e0b"/>
+                <text x="530" y="19" text-anchor="middle" font-size="11" font-weight="900" fill="#0b1120">206,000원</text>
+                <text x="530" y="176" text-anchor="middle" font-size="10" fill="#64748b">8/11 · 2주</text>
+                <text x="530" y="192" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">+20,167원</text>
+              </svg>
+            </div>
+
+            <div class="stock-bar-wrap">
+              <div class="stock-bar-label"><span>보유수량 변화</span><span>13주 → 1주</span></div>
+              <div class="stock-bar">
+                <div class="seg s1" style="width:61.5%">8주</div>
+                <div class="seg s2" style="width:15.4%">2주</div>
+                <div class="seg s3" style="width:15.4%">2주</div>
+                <div class="seg remain" style="width:7.7%">1</div>
+              </div>
+              <div class="stock-bar-legend">
+                <div class="litem"><span class="lswatch" style="background:#fde68a"></span>8/7 매도</div>
+                <div class="litem"><span class="lswatch" style="background:#fbbf24"></span>8/10 매도</div>
+                <div class="litem"><span class="lswatch" style="background:#f59e0b"></span>8/11 매도</div>
+                <div class="litem"><span class="lswatch" style="background:#0b1120"></span>잔여 보유</div>
+              </div>
+            </div>
+
+            <p>한 번에 다 팔았다면 첫날(198,288원)에 13주 전부 묶였을 것 — 나눠 팔면서 회수 단가를 계속 끌어올릴 수 있었습니다.</p>
+          </div>
+
+          <div class="diary-block">
+            <div class="diary-q">▶ 지금은요</div>
+            <p>13주 중 1주는 아직 안 팔고 들고 있습니다. 현재 <span class="hl-green">+2.81%</span> — 마지막 1주는 조금 더 지켜보는 중이에요.</p>
+          </div>
+
+          <div class="diary-takeaway">
+            <span class="ttag">💬 이번 사례에서 느낀 점</span>
+            <p>"언제가 진짜 고점인지"는 아무도 모릅니다. 그래서 한 번에 다 팔거나 다 들고 가는 대신, 오를 때마다 일부씩 정리하는 쪽을 택했어요. 최고가에 다 팔진 못했지만, 그만큼 "너무 일찍 팔았다"는 후회도 줄었습니다.</p>
+            <p>이건 저희 상황(분할매도 원칙, 남은 보유 여력)에서 내린 판단이고, 항상 이렇게 잘 풀리는 건 아닙니다 — 지난 호의 기아 사례처럼 원칙대로 해도 시장이 안 따라줄 때도 있어요. 정답이 아니라 하나의 실제 사례로 봐주세요.</p>
+          </div>
+
+          <div class="diary-disclaimer">
+            ⚠️ 본 내용은 투자 권유가 아닌 정보 제공 목적이며, 특정 시점의 개인적인 매매 판단입니다. 투자 결과에 대한 책임은 투자자 본인에게 있습니다.
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 다음 호 예고 -->
+    <div class="section">
+      <div class="section-tag">Next Issue</div>
+      <div class="section-title">다음 호 예고</div>
+      <div class="preview-item"><div class="preview-icon">📌</div><div>다음 주 실무 팁: <strong>분할매매 — 왜 한 번에 사고팔지 않을까?</strong></div></div>
+      <div class="preview-item"><div class="preview-icon">📌</div><div>다음 주 고수의 루틴: <strong>존 보글 — "시장을 이기려 하지 마라"</strong></div></div>
+      <div class="preview-item"><div class="preview-icon">📌</div><div>다음 주 매매일지: <strong>매주 월요일 오전 발행</strong></div></div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- 푸터 -->
+  <div class="footer">
+    <div class="footer-msg">주변의 주식 초보에게 공유해주세요 😊</div>
+    <div class="footer-links">
+      <a href="https://page.stibee.com/subscriptions/493445">📩 구독하기</a>
+      <a href="https://instagram.com/hana_jusigtong">📸 인스타그램</a>
+      <a href="https://hanastocknews.com">🌐 시장 데이터</a>
+      <a href="https://picks.hanastocknews.com">📊 추천 종목</a>
+    </div>
+    <div class="footer-disc">
+      본 뉴스레터는 투자 권유가 아닌 정보 제공 목적입니다.<br>
+      투자 결과에 대한 책임은 투자자 본인에게 있습니다.<br><br>
+      하나 주식뉴스 · flyjbk@gmail.com
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

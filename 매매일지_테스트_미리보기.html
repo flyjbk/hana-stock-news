@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[하나 주식뉴스] 매매일지 신설 테스트</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #eef0f4; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; color: #1a1a1a; }
+
+  .wrapper { max-width: 640px; margin: 36px auto; }
+
+  /* ── 헤더 ── */
+  .header { background: #0b1120; padding: 40px 44px 36px; border-radius: 14px 14px 0 0; text-align: center; }
+  .header-eyebrow { font-size: 11px; font-weight: 700; color: #f59e0b; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 14px; }
+  .header-title {
+    font-size: 36px; font-weight: 900; color: #ffffff;
+    letter-spacing: -1.5px; line-height: 1.15;
+  }
+  .header-title .accent { color: #f59e0b; }
+  .header-divider { width: 40px; height: 3px; background: #f59e0b; margin: 18px auto; border-radius: 2px; }
+  .header-desc { font-size: 14px; color: #94a3b8; line-height: 1.7; font-weight: 400; }
+  .issue-badge {
+    display: inline-block; margin-top: 20px;
+    background: transparent; border: 1px solid #f59e0b;
+    color: #f59e0b; font-size: 12px; font-weight: 700;
+    padding: 5px 16px; border-radius: 20px; letter-spacing: 0.5px;
+  }
+  .test-banner {
+    background: #fffbeb; border-bottom: 1px solid #fde68a; color: #92400e;
+    font-size: 12px; font-weight: 700; text-align: center; padding: 10px 20px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── 본문 ── */
+  .body { background: #ffffff; padding: 0 44px; }
+
+  /* ── 섹션 공통 ── */
+  .section { padding: 36px 0; border-bottom: 1px solid #f1f5f9; }
+  .section:last-child { border-bottom: none; }
+  .section-tag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; color: #f59e0b; background: #fffbeb;
+    border: 1px solid #fde68a; padding: 3px 9px; border-radius: 4px;
+    margin-bottom: 10px; text-transform: uppercase;
+  }
+  .section-title { font-size: 20px; font-weight: 900; color: #0b1120; margin-bottom: 16px; letter-spacing: -0.5px; text-wrap: balance; }
+  p { font-size: 14px; line-height: 1.9; color: #374151; margin-bottom: 10px; }
+
+  .hl { background: #fffbeb; color: #92400e; font-weight: 900; padding: 1px 5px; border-radius: 3px; }
+  .hl-blue { background: #eff6ff; color: #1d4ed8; font-weight: 900; padding: 1px 5px; border-radius: 3px; }
+  .hl-red { background: #fff1f2; color: #be123c; font-weight: 900; padding: 1px 5px; border-radius: 3px; }
+  strong { font-weight: 900; color: #0b1120; }
+
+  /* ── 인사 ── */
+  .greeting-box {
+    background: #f8fafc; border-left: 4px solid #f59e0b;
+    padding: 20px 22px; border-radius: 0 10px 10px 0;
+    font-size: 14px; line-height: 2; color: #374151;
+  }
+  .greeting-box .big { font-size: 16px; font-weight: 900; color: #0b1120; display: block; margin-bottom: 12px; }
+
+  /* ── 시장 ── */
+  .explain-box { background: #f8fafc; border-radius: 10px; padding: 14px 18px; font-size: 13px; color: #475569; line-height: 1.8; margin-bottom: 18px; }
+  .index-row { display: flex; gap: 12px; margin-bottom: 16px; }
+  .index-card { flex: 1; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; text-align: center; }
+  .index-card .iname { font-size: 11px; font-weight: 700; color: #64748b; letter-spacing: 1.5px; margin-bottom: 8px; }
+  .index-card .ival { font-size: 26px; font-weight: 900; color: #0b1120; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .index-card .ichg { font-size: 13px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .up { color: #dc2626; } .dn { color: #2563eb; }
+  .market-comment { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 18px; font-size: 13px; color: #78350f; line-height: 1.8; }
+
+  /* ── 매매일지 (신규) ── */
+  .diary-lede { font-size: 13px; color: #475569; line-height: 1.85; margin-bottom: 20px; }
+
+  .criteria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+  .criteria-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
+  .criteria-card .clabel { display: inline-block; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
+  .criteria-card .clabel.buy { background: #eff6ff; color: #1d4ed8; }
+  .criteria-card .clabel.sell { background: #fef2f2; color: #dc2626; }
+  .criteria-card .clabel.stop { background: #f1f5f9; color: #334155; }
+  .criteria-card .clabel.dca { background: #fffbeb; color: #92400e; }
+  .criteria-card p { font-size: 12.5px; line-height: 1.7; color: #475569; margin-bottom: 0; }
+  .criteria-note { background: #f8fafc; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #64748b; line-height: 1.7; margin-bottom: 24px; }
+
+  .diary-card { border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+  .diary-head { background: #0b1120; padding: 18px 22px; display: flex; justify-content: space-between; align-items: baseline; }
+  .diary-head .dname { font-size: 18px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+  .diary-head .dcode { font-size: 12px; color: #64748b; margin-left: 6px; }
+  .diary-head .ddate { font-size: 12px; color: #94a3b8; }
+  .diary-body { padding: 22px; }
+  .diary-block { margin-bottom: 20px; }
+  .diary-block:last-child { margin-bottom: 0; }
+  .diary-q { font-size: 12px; font-weight: 900; color: #f59e0b; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .diary-block p { font-size: 13.5px; line-height: 1.9; color: #374151; margin-bottom: 8px; }
+  .diary-block p:last-child { margin-bottom: 0; }
+
+  .stat-row { display: flex; gap: 10px; margin: 14px 0; }
+  .stat-chip { flex: 1; text-align: center; padding: 12px 8px; border-radius: 10px; background: #f8fafc; }
+  .stat-chip .slabel { font-size: 10px; color: #94a3b8; display: block; margin-bottom: 6px; letter-spacing: 0.3px; }
+  .stat-chip .sarrow { font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .stat-chip .sarrow .before { color: #94a3b8; font-weight: 700; }
+  .stat-chip .sarrow .after.worse { color: #dc2626; }
+  .stat-chip .sarrow .after.better { color: #2563eb; }
+
+  .diary-takeaway { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 18px 20px; margin-top: 20px; }
+  .diary-takeaway .ttag { font-size: 11px; font-weight: 900; color: #92400e; letter-spacing: 1px; margin-bottom: 10px; display: block; }
+  .diary-takeaway p { font-size: 13px; color: #78350f; line-height: 1.85; margin-bottom: 8px; }
+  .diary-takeaway p:last-child { margin-bottom: 0; }
+
+  .diary-disclaimer { font-size: 11px; color: #94a3b8; line-height: 1.7; margin-top: 16px; padding-top: 16px; border-top: 1px dashed #e2e8f0; }
+
+  /* ── 예고 ── */
+  .preview-item { display: flex; gap: 12px; font-size: 14px; color: #374151; line-height: 1.75; margin-bottom: 12px; }
+  .preview-icon { flex-shrink: 0; }
+
+  /* ── 푸터 ── */
+  .footer { background: #0b1120; padding: 32px 44px; border-radius: 0 0 14px 14px; text-align: center; }
+  .footer-msg { font-size: 14px; color: #94a3b8; margin-bottom: 20px; line-height: 1.7; }
+  .footer-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .footer-links a { background: #1e293b; color: #cbd5e1; font-size: 12px; padding: 7px 16px; border-radius: 20px; text-decoration: none; font-weight: 500; }
+  .footer-disc { font-size: 11px; color: #475569; line-height: 1.8; }
+
+  @media (max-width: 480px) {
+    .wrapper { margin: 0; }
+    .header, .body, .footer { padding-left: 22px; padding-right: 22px; }
+    .criteria-grid { grid-template-columns: 1fr; }
+    .stat-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div style="max-width:640px;margin:16px auto 0;padding:0 4px"><a href="newsletter.html" style="font-size:13px;color:#64748b;text-decoration:none">← 뉴스레터 목록으로</a></div>
+<div class="wrapper">
+
+  <div class="test-banner">🧪 내부 검토용 미리보기 — 실제 발행 아님 (매매일지 코너 신설 테스트)</div>
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-eyebrow">Weekly Newsletter</div>
+    <div class="header-title">하나 <span class="accent">주식뉴스</span></div>
+    <div class="header-divider"></div>
+    <div class="header-desc">주식이 처음인 분들을 위한<br>1부터 10까지 투자 가이드</div>
+    <div class="issue-badge">매매일지 신설 &nbsp;·&nbsp; 2026년 8월 8일</div>
+  </div>
+
+  <div class="body">
+
+    <!-- 인사 -->
+    <div class="section">
+      <div class="section-tag">Editor's Note</div>
+      <div class="section-title">이번 주부터, 저희 매매일지도 공개합니다</div>
+      <div class="greeting-box">
+        <span class="big">그동안 "이 종목이 좋아 보입니다"만 전해드렸다면,</span>
+        이제부턴 <span class="hl">저희가 실제로 매매하며 겪은 이야기</span>도 함께 전합니다.<br><br>
+        잘된 케이스만 보여드리진 않을 거예요. 오히려 <span class="hl">손실을 감수하고 손절한 이유</span>,
+        <span class="hl">물타기가 뜻대로 안 풀린 순간</span> 같은 걸 있는 그대로 남기려고 합니다.<br><br>
+        정답을 알려드리는 게 아니라, 하나의 실제 사례를 보여드리는 겁니다.
+      </div>
+    </div>
+
+    <!-- 시장 흐름 -->
+    <div class="section">
+      <div class="section-tag">Market</div>
+      <div class="section-title">이번 주 시장 흐름</div>
+      <div class="explain-box">
+        <strong>KOSPI</strong>는 국내 대형 기업 약 900개의 주가를 하나의 숫자로 합친 것,
+        <strong>KOSDAQ</strong>은 중소·벤처·바이오 기업 위주의 시장입니다.
+      </div>
+      <div class="index-row">
+        <div class="index-card">
+          <div class="iname">KOSPI</div>
+          <div class="ival">3,244<span style="font-size:16px;font-weight:700">.20</span></div>
+          <div class="ichg dn">▼ 하락추세 지속</div>
+        </div>
+        <div class="index-card">
+          <div class="iname">KOSDAQ</div>
+          <div class="ival">-</div>
+          <div class="ichg" style="color:#94a3b8">변동성 확대 구간</div>
+        </div>
+      </div>
+      <div class="market-comment">
+        💬 최근 며칠 등락폭이 크게 벌어지는 장세가 이어지고 있습니다. 이런 구간일수록 "왜 그 판단을 했는지" 기록해두는 게 나중에 더 중요해지더라고요 — 그래서 이번 코너를 시작합니다.
+      </div>
+    </div>
+
+    <!-- 매매일지 (신규) -->
+    <div class="section">
+      <div class="section-tag">New · 매주 교체</div>
+      <div class="section-title">📓 하나의 매매일지 — 기아, 물타기가 오히려 손실을 키웠던 날</div>
+      <p class="diary-lede">이 코너는 저희가 실제로 보유 중인 종목을 대상으로, "왜 샀는지 / 왜 팔았는지(혹은 왜 못 팔았는지)"를 그대로 기록합니다.</p>
+
+      <div class="criteria-grid">
+        <div class="criteria-card">
+          <span class="clabel buy">매수 기준</span>
+          <p>가격이 과열·침체 아닌 중립 구간인지, 거래량 증가, 최근 뉴스·공시, 시가총액 상위 여부를 봅니다.</p>
+        </div>
+        <div class="criteria-card">
+          <span class="clabel sell">익절 기준</span>
+          <p>+3/5/7/10/20%처럼 구간을 나눠 그때그때 일부씩 정리합니다. 한 번에 다 팔지 않아요.</p>
+        </div>
+        <div class="criteria-card">
+          <span class="clabel stop">손절 기준</span>
+          <p>-10%, -20% 도달 시 정해둔 비율만큼 기계적으로 정리합니다. "더 기다리면"을 배제하려는 목적이에요.</p>
+        </div>
+        <div class="criteria-card">
+          <span class="clabel dca">물타기 기준</span>
+          <p>손실이 깊을수록 오히려 물타기 비중은 줄이고 익절 비중은 늘립니다. -50% 넘으면 물타기 중단.</p>
+        </div>
+      </div>
+      <div class="criteria-note">※ 이번 호는 이 중 <strong style="color:#0b1120">물타기</strong> 원칙을 실제로 시도했다가 겪은 이야기입니다.</div>
+
+      <div class="diary-card">
+        <div class="diary-head">
+          <div><span class="dname">기아</span><span class="dcode">000270</span></div>
+          <div class="ddate">매수일 2026.06.05</div>
+        </div>
+        <div class="diary-body">
+
+          <div class="diary-block">
+            <div class="diary-q">▶ 왜 샀나</div>
+            <p>매일 돌리는 모멘텀 스코어 시스템에서 상위권으로 잡힌 종목이었습니다. 시가총액 상위 + 기술적 지표(RSI, 거래량) 조건을 충족해서 진입했어요.</p>
+          </div>
+
+          <div class="diary-block">
+            <div class="diary-q">▶ 무슨 일이 있었나</div>
+            <p>7월 들어 계속 손실 구간에 머물러 있었고, "이번 달 안에 손실을 최소화하며 현금을 확보한다"는 목표로 물타기(추가매수로 평균단가 낮추기)를 시도하기로 했습니다. 그 첫 테스트가 기아였어요.</p>
+            <p>7/23~7/24 이틀에 걸쳐 10주 → 17주로 추가매수했고, 계산상으론 맞는 방향이었습니다.</p>
+
+            <div class="stat-row">
+              <div class="stat-chip">
+                <span class="slabel">평균단가</span>
+                <span class="sarrow"><span class="before">150,298원</span> → <span class="after better">145,822원</span></span>
+              </div>
+              <div class="stat-chip">
+                <span class="slabel">손익률</span>
+                <span class="sarrow"><span class="before">-4.8%</span> → <span class="after worse">-10.5%</span></span>
+              </div>
+            </div>
+
+            <p>그런데 하필 7/24 코스피 전체가 급락(-5.41% 마감)했고, 기아도 장 마감 직전 한 시간 반 사이에 추가로 크게 빠지면서 전일 대비 약 -12.9%로 마감했습니다. 평균단가는 분명 낮췄는데, 그보다 더 크게 빠지면서 손익률은 오히려 나빠졌습니다.</p>
+          </div>
+
+          <div class="diary-block">
+            <div class="diary-q">▶ 그래서 어떻게 했나</div>
+            <p>물타기 자체를 잠시 멈췄습니다. "평균단가를 낮추는 것"과 "시장이 내 편으로 움직여주는 것"은 별개라는 걸 다시 확인한 셈이라, 무리하게 더 태우기보다 다른 종목들 위주로 천천히 손절해서 현금을 다시 모으는 쪽으로 방향을 바꿨어요.</p>
+          </div>
+
+          <div class="diary-block">
+            <div class="diary-q">▶ 지금은요</div>
+            <p>그 이후 조금 반등해서 현재 <span class="hl-red">-6.9%대</span>입니다. 여전히 보유 중이에요.</p>
+          </div>
+
+          <div class="diary-takeaway">
+            <span class="ttag">💬 이번 사례에서 느낀 점</span>
+            <p>물타기는 "평균단가를 낮추는 계산"일 뿐, 그 이후 주가가 어떻게 될지를 보장해주진 않습니다. 특히 시장 전체가 흔들리는 날엔 개별 종목 하나를 물타기로 방어하기 어렵다는 걸 체감했어요.</p>
+            <p>이건 저희의 특정 상황(이번 달 목표, 남은 현금 여력)에서 내린 판단이고, 정답이라서 공유하는 게 아니라 실제로 있었던 그대로를 남기는 겁니다. 같은 상황이어도 다른 선택이 더 나을 수 있어요.</p>
+          </div>
+
+          <div class="diary-disclaimer">
+            ⚠️ 본 내용은 투자 권유가 아닌 정보 제공 목적이며, 특정 시점의 개인적인 매매 판단입니다. 투자 결과에 대한 책임은 투자자 본인에게 있습니다.
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 다음 호 예고 -->
+    <div class="section">
+      <div class="section-tag">Next Issue</div>
+      <div class="section-title">다음 호 예고</div>
+      <div class="preview-item"><div class="preview-icon">📌</div><div>다음 주 실무 팁: <strong>손절선 잡기 — 언제 팔아야 하나?</strong></div></div>
+      <div class="preview-item"><div class="preview-icon">📌</div><div>다음 주 고수의 루틴: <strong>피터 린치 — "당신이 아는 것에 투자하라"</strong></div></div>
+      <div class="preview-item"><div class="preview-icon">📌</div><div>다음 주 매매일지: <strong>매주 월요일 오전 발행</strong></div></div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- 푸터 -->
+  <div class="footer">
+    <div class="footer-msg">주변의 주식 초보에게 공유해주세요 😊</div>
+    <div class="footer-links">
+      <a href="https://page.stibee.com/subscriptions/493445">📩 구독하기</a>
+      <a href="https://instagram.com/hana_jusigtong">📸 인스타그램</a>
+      <a href="https://hanastocknews.com">🌐 시장 데이터</a>
+      <a href="https://picks.hanastocknews.com">📊 추천 종목</a>
+    </div>
+    <div class="footer-disc">
+      본 뉴스레터는 투자 권유가 아닌 정보 제공 목적입니다.<br>
+      투자 결과에 대한 책임은 투자자 본인에게 있습니다.<br><br>
+      하나 주식뉴스 · flyjbk@gmail.com
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
